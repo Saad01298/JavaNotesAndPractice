@@ -1,0 +1,14 @@
+
+t	java:S120"ZRename this package name to match the regular expression '^[a-z_]+(\.[a-z_][a-z0-9_]*)*$'.(ïØœÎüÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(ÆÀûı
+S	java:S106"9Replace this use of System.out or System.err by a logger.(»ĞÚìøÿÿÿÿ
+=
+java:S1172"(Remove this unused method parameter "a".(ì¤“;
+S	java:S106"9Replace this use of System.out or System.err by a logger.(’ß°¹ùÿÿÿÿ
+U
+java:S1854":Remove this useless assignment to local variable "thread".(ˆàÏÈøÿÿÿÿ
+F
+java:S1481"+Remove this unused "thread" local variable.(ˆàÏÈøÿÿÿÿ
+V	java:S125"<This block of commented-out lines of code should be removed.(¯çÔÒûÿÿÿÿ
+N	java:S106"9Replace this use of System.out or System.err by a logger.(ÆÀûı
+S	java:S106""9Replace this use of System.out or System.err by a logger.(»ĞÚìøÿÿÿÿ
