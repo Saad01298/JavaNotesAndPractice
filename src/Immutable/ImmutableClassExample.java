@@ -16,9 +16,6 @@ public class ImmutableClassExample {
         String string = new String("I am also Immutable Class");
         System.out.println(string);
 
-        string = string + " Huuuurrah";
-        System.out.println(string);
-
         // we can refer the referencing variable to another object, but we can't update the existing object
         immutable = new Immutable("An Update in another object");
         System.out.println(immutable.getMsg());

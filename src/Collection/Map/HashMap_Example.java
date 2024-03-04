@@ -4,13 +4,14 @@ import java.util.Collection;
 import java.util.HashMap;
 import java.util.Iterator;
 import java.util.Map;
+import java.util.function.BiFunction;
 
 public class HashMap_Example {
     public static void main(String[] args) {
         Map<String, Integer> map = new HashMap<>();
         map.put("Saad", 4);
-        map.put("Zeba", 1);
         map.put("Siddiqa", 2);
+        map.put("Zeba", 1);
         map.put("Urusa", 1);
         map.put("Fahad",9);
 
@@ -29,12 +30,12 @@ public class HashMap_Example {
         // Below is Error
         //map.replaceAll(map2);
 
-        /*BiFunction<String, Integer, Integer> biFunction = new BiFunction<String, Integer, Integer>() {
-            @Override
-            public Integer apply(String s, Integer integer) {
-                return 1;
-            }
-        };*/
+//        BiFunction<String, Integer, Integer> biFunction = new BiFunction<String, Integer, Integer>() {
+//            @Override
+//            public Integer apply(String s, Integer integer) {
+//                return 1;
+//            }
+//        };
 
         System.out.print(map.keySet());
         Collection<Integer> collection = map.values();
@@ -50,8 +51,13 @@ public class HashMap_Example {
             System.out.print(iterator.next().getValue()+" ");
         }
 
+        for (Iterator<Map.Entry<String, Integer>> ir = map.entrySet().iterator(); ir.hasNext();) {
+            System.out.println(ir.next().getValue()+" ");
+        }
+
         // Java 8
         //System.out.println("\n");
         map.forEach((k,v)->System.out.print(v+" "));
+        map.forEach((k,v)->System.out.println(k+":"+v));
     }
 }

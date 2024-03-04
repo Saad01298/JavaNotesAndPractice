@@ -5,11 +5,26 @@ interface abs {
 }
 
 class asd {
+    int b = 2;
+    static int getData() {
+        int a = 3;
+        // b=3; // uncomment and see
 
+        asd v = new asd();
+        System.out.println("Result => "+v.b*a);
+
+        return 1;
+    }
 }
 
 class A {
     public int a;
+
+    static int b = 4;
+    static int getData() {
+        return 6;
+    }
+
     A() {
         a=3;
     }
@@ -39,6 +54,10 @@ class A {
 
 public class StaticClassExample {
     public static void main(String[] args) {
+
+        asd.getData();
+
+
         A.B b = new A.B();
         b.s = 5;
         b.obj1.c = 5;
@@ -47,5 +66,12 @@ public class StaticClassExample {
 
         int p = A.B.p;
 
+
+        // Accessing static through object
+        A a = new A();
+        System.out.println(a.getData());
+
+        int b1 = a.b;
+        System.out.println(b1);
     }
 }

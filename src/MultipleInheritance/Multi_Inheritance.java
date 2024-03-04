@@ -56,6 +56,26 @@ class letsCheckAgain implements child1, child2 {
 }
 
 
+class Person {
+    static{
+        System.out.println("Person Static Initializer");
+    }
+    {System.out.println("Person Instance Initializer");}
+    Person() {
+        System.out.println("Person Constructor");
+    }
+}
+
+class Boy extends Person {
+    static{
+        System.out.println("Boy Static Initializer");
+    }
+    {System.out.println("Boy Instance Initializer");}
+    Boy() {
+        System.out.println("Boy Constructor");
+    }
+}
+
 
 public class Multi_Inheritance implements B, C {
     @Override
@@ -70,6 +90,9 @@ public class Multi_Inheritance implements B, C {
     public static void main(String[] args) {
         B b = new Multi_Inheritance();
         System.out.println(b.show(8));
+
+        Boy boy = new Boy();
+
     }
 
 

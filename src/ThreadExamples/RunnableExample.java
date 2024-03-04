@@ -1,7 +1,7 @@
 package ThreadExamples;
 
 class ThreadThroughRunnable implements Runnable {
-    @Override // If we don't override then it will give error
+    @Override
     public void run() {
         try {
             System.out.println(
@@ -11,12 +11,6 @@ class ThreadThroughRunnable implements Runnable {
             System.out.print("Exception!");
         }
     }
-
-    void run(int a) { // Run can be overloaded but start() will call no arg run only!
-        System.out.println("Overloaded Run Method");
-    }
-
-
 }
 
 public class RunnableExample {
@@ -24,7 +18,7 @@ public class RunnableExample {
         for (int i = 0; i < 5; i++) {
             Thread thread = new Thread(new ThreadThroughRunnable());
             //thread.start();
-            
+
             Thread lambdaThread = new Thread(()->{
                 try {
                     System.out.println(
@@ -36,5 +30,14 @@ public class RunnableExample {
             });
             lambdaThread.start();
         }
+
+
+        // This won't create a new thread
+        Runnable r = () -> {System.out.println("Saad Ali");};
+        r.run();
+
+        // For creating a new thread use below code
+        Thread thread = new Thread(r);
+        thread.start();
     }
 }

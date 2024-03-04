@@ -1,5 +1,41 @@
 package SingletonClass;
 
+class ThreadSafeSingleton {
+    private static volatile ThreadSafeSingleton instance;
+
+    private ThreadSafeSingleton() {
+        // Private constructor to prevent instantiation from outside the class
+    }
+
+    public static ThreadSafeSingleton getInstance() {
+        if (instance == null) {
+            synchronized (ThreadSafeSingleton.class) {
+                // Double-checked locking to ensure thread safety
+                if (instance == null) {
+                    instance = new ThreadSafeSingleton();
+                }
+            }
+        }
+        return instance;
+    }
+
+    // Other methods and properties can be added as needed
+
+    public void doSomething() {
+        System.out.println("Singleton instance is doing something.");
+    }
+}
+
+/*
+
+The implementation provided uses a technique called "lazy initialization," which means that the instance of the
+singleton class is created only when it is first requested. The getInstance method checks whether the instance is already
+created. If it is, the existing instance is returned. If not, it creates a new instance in a synchronized block to ensure
+thread safety.
+
+ */
+
+
 class IamSingleton {
     static IamSingleton iamSingleton = new IamSingleton();
     private IamSingleton () {}
@@ -55,6 +91,9 @@ public class SingletonClassExample {
 
         Singleton singleton2 = Singleton.getSingleton();
         singleton2.setA(5);
+        System.out.println(singleton1.getA());
+
+        Singleton.singleton.setA(12);
         System.out.println(singleton1.getA());
     }
 }

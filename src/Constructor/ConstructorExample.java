@@ -1,23 +1,51 @@
 package Constructor;
 
-class C {
-    C() { // Write void before C() and see result
-        System.out.println("Constructor");
+class A {
+    static {
+        System.out.println("A Static Initializer");
     }
 
-    void C() {
-
+    {
+        System.out.println("A Instance Initializer");
     }
 
-    void C(int a) {
-
+    A() {
+        System.out.println("A Constructor");
     }
 
-    // int C () {} // Uncomment and it will give error
+}
+
+class B extends A {
+    static {
+        System.out.println("B Static Initializer");
+    }
+
+    {
+        System.out.println("B Instance Initializer");
+    }
+
+    B() {
+        System.out.println("B Constructor");
+    }
+}
+
+
+
+
+class Cons{
+    Cons() { // can't be final or static or synchronized
+
+    }
+//    int Cons () {
+//        return 1;
+//    }
 }
 
 public class ConstructorExample {
     public static void main(String[] args) {
-        C c = new C();
+        Cons c = new Cons();
+        // c.Cons(); // you cannot call a constructor explicitly more than once for the same object
+
+        B b = new B();
     }
 }

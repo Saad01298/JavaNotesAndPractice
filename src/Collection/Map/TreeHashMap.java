@@ -1,4 +1,4 @@
-// Java Program to Demonstrate TreeMap
+package Collection.Map;// Java Program to Demonstrate TreeMap
 // using Comparator Constructor
 
 // Importing required classes
@@ -59,7 +59,7 @@ public class TreeHashMap {
         // Mapping string values to int keys
         tree_map.put(new Student(111, "bbbb", "london"), 2);
         tree_map.put(new Student(131, "aaaa", "nyc"), 3);
-        tree_map.put(new Student(121, "cccc", "jaipur"), 1);
+        tree_map.put(new Student(101, "cccc", "jaipur"), 1);
 
         // Printing the elements of TreeMap
         System.out.println("TreeMap: " + tree_map);

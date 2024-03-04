@@ -1,6 +1,8 @@
 package Collection.Map;
 
+import java.util.HashMap;
 import java.util.Hashtable;
+import java.util.Iterator;
 import java.util.Map;
 
 public class HashTable_Example {
@@ -32,5 +34,21 @@ public class HashTable_Example {
         mapHashTable.put(1, "One");
 
 
+        Hashtable<Integer, String> ht = new Hashtable<>();
+        ht.put(1,"Saad");
+//        ht.put(null, "fahad"); // this will runtime error
+        ht.get(1);
+//        ht.get(null); this will give runtime error
+
+
+        Map<Integer, String> htm = new Hashtable<>();
+        htm.put(1, "Saad");
+//        htm.put(null, "fahad"); // this will also give runtime error
+
+        for (Iterator<Map.Entry<Integer, String>> ir = ht1.entrySet().iterator(); ir.hasNext();) {
+            System.out.println(ir.next());
+            //ht1.put(1, "Bad"); // This will not give ConcurrentModificationException because we are updating older value.
+            ht1.put(5, "Good");
+        }
     }
 }

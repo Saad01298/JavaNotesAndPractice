@@ -71,6 +71,8 @@ public class LoadingRidingHiding {
         b.method1(1, '1');
         B.method2(1);
 
+        // practically what change does overhiding creates?
+
         System.out.println("Checking A - B");
         A a1 = new B();
         a1.method1(1);

@@ -1,5 +1,6 @@
 package Collection.List;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Vector;
 
@@ -21,5 +22,20 @@ public class VectorExamples {
         for (int i : listVector) {
             System.out.print(i+" ");
         }
+
+
+        System.out.println("\nCapacity");
+        Vector<Integer> vc = new Vector<>(2);
+        vc.add(1);
+        System.out.println(vc.capacity());
+        vc.add(1);
+        System.out.println(vc.capacity());
+        vc.add(1);
+        System.out.println(vc.capacity()); // Capacity doubles
+        vc.add(1);
+        System.out.println(vc.capacity());
+        vc.add(1);
+        System.out.println(vc.capacity()); // Capacity doubles
+
     }
 }
