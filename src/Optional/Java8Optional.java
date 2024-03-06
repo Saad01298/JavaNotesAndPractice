@@ -19,6 +19,9 @@ public class Java8Optional {
         Optional<String> optional3b = Optional.ofNullable("Third");
         System.out.println(optional3b.get());
 
+        Optional<String> optional3c = Optional.ofNullable(null);
+        optional3c.ifPresent(System.out::println);
+
 
         String [] arr = new String[2];
         arr[0] = "ABC";

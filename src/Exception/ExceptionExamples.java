@@ -10,8 +10,9 @@ public class ExceptionExamples {
             c = a/b;
         } catch (Exception e) {
             System.out.println("Exception = "+e);
+//            System.exit(a);
         }
 
-        System.out.println("Reached, although exception occured!");
+        System.out.println("Reached, although exception occurred!");
     }
 }

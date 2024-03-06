@@ -139,6 +139,7 @@ public class FunctionalProgramingExample {
 
         Predicate<String> predicate2 = s -> s.length()>4;
 
+        System.out.println("Predicate Chain");
         Boolean b1 = predicate1.and(predicate2).test("Saad");
         System.out.println(b1);
 
@@ -174,8 +175,14 @@ public class FunctionalProgramingExample {
         Function<Integer, Integer> sub = k -> k - 2;
         Function<Integer, Integer> mul = k -> k*3;
 
-        int aR = square.andThen(sub).andThen(mul).apply(2);
+        square.andThen(sub).andThen(mul).apply(2);
+
+        int aR = square.andThen(sub).andThen(mul).apply(2); // ((2*2)-2)*3
         System.out.println("Result of Function Chaining: " + aR);
+
+        int aR1 = square.compose(sub).compose(mul).apply(2); // ((2*3)-2)^2
+        System.out.println("Result of Function Compose: " + aR1);
+
 
         int x = functionMul.andThen(functionAdd).apply(2);
         System.out.println(x);

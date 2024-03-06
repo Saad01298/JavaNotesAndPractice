@@ -4,9 +4,10 @@ package Interface;
 interface letsCheck1 {
     int b = 0; // By default: final - static - public
 
-    private int show1(int a) {
+    default int show1(int a) {
         return a;
     }
+    private void getD() {}
 }
 
 interface letsCheck2 {
@@ -16,6 +17,7 @@ interface letsCheck2 {
 }
 
 
+@FunctionalInterface
 interface Phone{
     void call(int h);
     default void message(){
@@ -35,6 +37,7 @@ class AndroidPhone implements Phone{
 
     public void message(){
         System.out.println("Messaging from Android");
+        Phone.IamStatic();
     }
 }
 
@@ -48,6 +51,10 @@ public class DemoInterface {
 
         Phone phone = (k) -> System.out.println("Hello" + k);
         phone.call(4);
+        phone.message();
+        Phone.IamStatic();
 
+        letsCheck1 l = null;
+        l.show1(1);
     }
 }

@@ -61,17 +61,18 @@ public class SortingExamples {
         fruits.add("mango");
 
 
-        System.out.print("-------------------------------------------------------------");
         fruits.stream().sorted().forEach(k->System.out.print(k+" "));
 
 
 
         List<String> sortedFruits = fruits.stream().sorted().collect(Collectors.toList());
 
+        System.out.println("");
         fruits.stream().sorted((m,n)->n.compareTo(m)).forEach(k->System.out.print(k+" "));
+        System.out.println("");
         fruits.stream().sorted((m,n)->m.compareTo(n)).forEach(k->System.out.print(k+" "));
 
-        System.out.println("Comparator -----");
+        System.out.println("\nComparator -----\n");
         for (String fruit : fruits) {
             System.out.print(fruit + " ");
         }
@@ -94,24 +95,22 @@ public class SortingExamples {
 
         System.out.println("\n -------- ! Employee ! --------- ");
         List<Employee> employees = new ArrayList<>();
-        employees.add(new Employee("1", "Saad", 26, "500000"));
-        employees.add(new Employee("2", "Fahad", 28, "800000"));
-        employees.add(new Employee("3", "Umar", 29, "600000"));
-        employees.add(new Employee("4", "Waji", 24, "400000"));
-        employees.add(new Employee("4", "Jaza", 20, "300000"));
-        employees.add(new Employee("4", "Zoya", 50, "500000"));
-        employees.add(new Employee("4", "Bilal", 30, "900000"));
+        employees.add(new Employee("1", "Saad", 26, "500001"));
+        employees.add(new Employee("2", "Fahad", 28, "800002"));
+        employees.add(new Employee("3", "Umar", 29, "600003"));
+        employees.add(new Employee("4", "Waji", 24, "400004"));
+        employees.add(new Employee("4", "Jaza", 20, "300005"));
+        employees.add(new Employee("4", "Zoya", 50, "500006"));
+        employees.add(new Employee("4", "Bilal", 30, "900007"));
 
         System.out.println("----------- Printing names in assecding order of employees with age greater than 26");
         employees.stream().filter(k->k.getAge()>26).map(k->k.getName()).sorted().forEach(System.out::print);
+        employees.stream().filter(k->k.getAge()>26).map(k->k.getName()).sorted(cmp).forEach(System.out::print);
 
 
-
-
-
-
-
-        employees.stream().filter(n->n.getAge()>26).sorted((p,q)->p.getSalary().compareTo(q.getSalary()))
+        employees.stream()
+                .filter(n->n.getAge()>26)
+                .sorted((p,q)->p.getSalary().compareTo(q.getSalary()))
                 .forEach(k->System.out.print(k.getName() + " "));
 
         System.out.println("");
@@ -135,9 +134,6 @@ public class SortingExamples {
                 .stream()
                 .sorted(Comparator.comparing(Employee::getSalary).reversed())
                 .forEach(k->System.out.print(k.getName() + " "));
-
-
-
 
     }
 }

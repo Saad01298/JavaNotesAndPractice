@@ -6,6 +6,33 @@ import java.util.List;
 import java.util.function.Function;
 import java.util.stream.Collectors;
 
+class ForFlatMap {
+    int a;
+    List<Integer> list;
+
+    public ForFlatMap(int a, List<Integer> list) {
+        this.a = a;
+        this.list = list;
+    }
+
+    public int getA() {
+        return a;
+    }
+
+    public void setA(int a) {
+        this.a = a;
+    }
+
+    public List<Integer> getList() {
+        return list;
+    }
+
+    public void setList(List<Integer> list) {
+        this.list = list;
+    }
+}
+
+
 class A {
     int id;
     String des;
@@ -45,8 +72,15 @@ class A {
 public class FlatMapExample {
     public static void main(String[] args) {
 
+        List<ForFlatMap> normal = new ArrayList<>();
+        normal.add(new ForFlatMap(10, List.of(1,2,3,4)));
+        normal.add(new ForFlatMap(20, List.of(5,6,7,8,9)));
+
+        System.out.println("Inside Complete List");
+        normal.stream().map(k->k.getList()).flatMap(Collection::stream).forEach(System.out::print);
+
         List<A> list = new ArrayList<>();
-        list.add(new A(1,"order 1", List.of("qw", "er", "ty", "e")));
+        list.add(new A(1,"order 1", List.of("xx", "er", "ty", "e")));
         list.add(new A(2,"order 2", List.of("ur", "er", "s", "e")));
         list.add(new A(3,"order 3", List.of("oo", "ty")));
         list.add(new A(4, "order 4", List.of("as", "oo", "qw")));

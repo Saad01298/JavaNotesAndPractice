@@ -32,18 +32,6 @@ class Student {
     }
 }
 
-// Class 2
-// Helper class - Comparator implementation
-class Sortbyroll implements Comparator<Student> {
-
-    // Used for sorting in ascending order of
-    // roll number
-    public int compare(Student a, Student b)
-    {
-        return a.rollno - b.rollno;
-    }
-}
-
 // Class 3
 // Main class
 public class TreeHashMap {
@@ -51,10 +39,12 @@ public class TreeHashMap {
     // Calling constructor inside main()
     static void Example2ndConstructor()
     {
-        // Creating an empty TreeMap
-        TreeMap<Student, Integer> tree_map
-                = new TreeMap<Student, Integer>(
-                new Sortbyroll());
+        TreeMap<Student, Integer> tree_map = new TreeMap<Student, Integer>(new Comparator<Student>() {
+            @Override
+            public int compare(Student a, Student b) {
+                return a.rollno - b.rollno;
+            }
+        });
 
         // Mapping string values to int keys
         tree_map.put(new Student(111, "bbbb", "london"), 2);

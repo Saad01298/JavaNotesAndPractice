@@ -15,18 +15,51 @@ class A extends Employee {
     } // Overloading
 
     public static void method1() {
-        System.out.println("Class A"); // hide
+        System.out.println("Class A hide"); // hide
     }
 }
 
 class B extends Employee {
     public void method () {
-        System.out.println("Class B"); // Over Ride
+        System.out.println("Class B"); // Override
     }
 }
 
 public class Interview {
     public static void main(String[] args) {
+        Employee e3 = new Employee();
+        Employee e1 = new A();
+        A ea1 = new A();
+        Employee e2 = new B();
+        B eb2 = new B();
+
+        e3.method();
+        Employee.method1();
+
+        e1.method();
+        // e1.method(1); // this will give error because since referencing variable is of Employee class hence it will call its method and not that overloaded method
+        ea1.method();
+        ea1.method(1);
+        A.method1();
+
+        e2.method();
+        eb2.method();
+
+
+        // Both A and B have extended Employee class. But A's method overloaded and B's method override
+        // So difference which is coming up is that if we have Employee e1 = new A(), then e1 doesn't have access to A's method i.e.
+        // e1.method() will call Employee's method and not the overloaded method present in A.
+        // while if we have Employee e2 = new B() then e2 will access B's method only and won't be able to access Employee's method
+
+        System.out.println("\nEnd\n");
+
+
+
+
+
+
+
+
         Employee emp = new Employee();
         emp.method(); // Employee
 

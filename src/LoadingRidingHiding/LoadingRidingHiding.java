@@ -77,8 +77,9 @@ public class LoadingRidingHiding {
         A a1 = new B();
         a1.method1(1);
         A.method2(2);
+        a1.method3();
 
-        System.out.println("---------------------------");
+        System.out.println("-------------lkjhgfdsa--------------");
 
         A a2 = new A();
         B b2 = new B();

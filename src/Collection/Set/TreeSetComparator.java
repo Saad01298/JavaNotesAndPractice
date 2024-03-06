@@ -51,7 +51,12 @@ public class TreeSetComparator {
 
         // Again creating an empty TreeSet of string type
         // with reference to Helper class
-        TreeSet<String> tree_set1 = new TreeSet<String>(new Helper());
+        TreeSet<String> tree_set1 = new TreeSet<String>(new Comparator<String>() {
+            @Override
+            public int compare(String str1, String str2) {
+                return str2.compareTo(str1);
+            }
+        });
 
         // Adding elements to our TreeSet object
         // using add() method

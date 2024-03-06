@@ -10,6 +10,16 @@ class Child {
     {
         y = 6;
     }
+    static class fg {
+        int g = 3;
+        static void method() {
+
+        }
+
+        void me() {
+
+        }
+    }
 }
 
 public class AnotherExample {

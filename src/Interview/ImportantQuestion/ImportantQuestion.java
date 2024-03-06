@@ -1,12 +1,13 @@
 package Interview.ImportantQuestion;
 
 interface A {
+    default void getD() {System.out.println("getD from A");}
     default void fun () {
         System.out.println("Interface A");
     }
 
     default void fun3 () {
-        System.out.println("Interface A");
+        System.out.println("Interface A fun3");
     }
 
     void fun2 ();
@@ -19,21 +20,23 @@ interface B extends A {
 }
 
 class C {
-    void fun () {
+    void fun (String a) {
         System.out.println("Class C");
     }
 }
 
 class D extends C {
-    void fun () {
+    void fun (int a) {
         System.out.println("Class D");
     }
 }
 
 class E implements A {
     public void fun() {                 // if not public, then error
-        System.out.println("Class E");
+        System.out.println("Class E because overrided");
     }
+
+    public void getD(int a) {System.out.println("From E getD");}
 
     @Override
     public void fun2() {
@@ -46,15 +49,23 @@ public class ImportantQuestion {
     public static void main(String[] args) {
         A a = new E();
         a.fun();
+//        a.getD(1);
+        a.getD();
         a.fun2();
         a.fun3();
+
+        E e = new E();
+        e.getD();
+        e.getD(1);
+        e.fun3();
 
         A a1 = new A() {
             @Override
             public void fun2() {
-
+                System.out.println("GGGGG");
             }
         };
+        a1.fun2();
         a.fun2();
 
         System.out.println("-----------------1-----------------");
@@ -71,7 +82,11 @@ public class ImportantQuestion {
         System.out.println("----------------2------------------");
 
         C c = new D();
-        c.fun();
+        c.fun("1");
+
+        D d = new D();
+        d.fun(1);
+        d.fun("1");
 
         System.out.println("----------------3------------------");
 
@@ -79,7 +94,7 @@ public class ImportantQuestion {
         a2.fun3();
         a2.fun();
         a2.fun2();
-
+        a2.getD();
 
     }
 }

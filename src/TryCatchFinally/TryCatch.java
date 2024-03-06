@@ -22,8 +22,10 @@ public class TryCatch {
 
 
         // catch not mandatory
-        try{}
-        finally{}
+        try{
+            c=a/b;
+        }
+        finally{System.out.println("Still running");}
 
         // finally not written still no error
         try{}

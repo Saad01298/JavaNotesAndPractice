@@ -35,6 +35,9 @@ public class PolymorphismExample {
 
         AnExample anExample1 = new two();
         anExample1.Method(34);
+
+        AnExample c = new two();
+        c.Method(2);
     }
 
     public void IamMethod() {}

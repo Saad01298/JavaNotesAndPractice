@@ -33,12 +33,12 @@ class B extends A {
 
 
 class Cons{
-    Cons() { // can't be final or static or synchronized
+    Cons() { // can't be void or int or final or static or synchronized
 
     }
-//    int Cons () {
-//        return 1;
-//    }
+    void Cons () {
+
+    }
 }
 
 public class ConstructorExample {

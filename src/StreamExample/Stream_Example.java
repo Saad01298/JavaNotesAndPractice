@@ -33,7 +33,9 @@ public class Stream_Example {
         System.out.println("");
         Stream.generate(() -> new Random().nextInt(20)).limit(10).forEach(k->System.out.print(k+" "));
 
-        //Didn't understood
+
+        // It ensures that the stream stops producing elements once an element greater than 500 is encountered.
+        // This is achieved using the takeWhile method introduced in Java 9.
         System.out.println("\nTake While");
         Stream.generate(()->(new Random()).nextInt(1000)).takeWhile(n->n<=500).forEach(k->System.out.print(k+" "));
 

@@ -24,8 +24,21 @@ public class ImmutableClassExample {
         System.out.println(string);
 
         Immutable immutable1 = new Immutable("qwerty");
+
     }
 }
+
+final class immu {
+    private final int x;
+    public immu(int x) {
+        this.x = x;
+    }
+
+    public int getX() {
+        return x;
+    }
+}
+
 
 
 // 1. Class should be final
@@ -46,3 +59,8 @@ final class Immutable {
 
     // 5. Do not create Setter
 }
+
+
+
+
+

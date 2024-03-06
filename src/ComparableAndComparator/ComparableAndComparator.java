@@ -81,6 +81,24 @@ class Student {
 
 public class ComparableAndComparator {
     public static void main(String[] args) {
+
+        int [] arr = new int[4];
+        arr[0] = 1;
+        arr[1] = 6;
+        arr[2] = 10;
+        arr[3] = 2;
+
+        for (int i = 0; i < 4; i++) {
+            System.out.print(arr[i]+", ");
+        }
+
+        Arrays.sort(arr);
+        System.out.println("");
+        for (int i = 0; i < 4; i++) {
+            System.out.print(arr[i]+", ");
+        }
+
+        System.out.println("");
         EmployeeNew [] empArr = new EmployeeNew[4];
         empArr[0] = new EmployeeNew(1, "John");
         empArr[1] = new EmployeeNew(9, "Amit");
@@ -88,12 +106,24 @@ public class ComparableAndComparator {
         empArr[3] = new EmployeeNew(10, "Ami");
 
         // below code will give error, if Comparable Interface is not implemented by Employee class
-        Arrays.sort(empArr);
+//        Arrays.sort(empArr);
+//        for (EmployeeNew e : empArr) {
+//            System.out.print(e.getId() + " : " + e.getName() + ", ");
+//        }
+
+        Comparator<EmployeeNew> idCom = (e1, e2) -> {
+            if (e1.getId() > e2.getId())
+                return -1;
+            else
+                return 1;
+        };
+
+        Arrays.sort(empArr, idCom);
         for (EmployeeNew e : empArr) {
             System.out.print(e.getId() + " : " + e.getName() + ", ");
         }
 
-        System.out.println("Is it error?");
+        System.out.println("\nIs it error?");
         Student [] student = new Student[5];
         student[0] = new Student(3, 26,"Saad", "sa");
         student[1] = new Student(16, 27, "Fahad", "fa");
@@ -101,12 +131,28 @@ public class ComparableAndComparator {
         student[3] = new Student(4, 28, "Jaza", "ja");
         student[4] = new Student(19, 27, "Umar", "ua");
 
-        //Arrays.sort(student);
+//        Arrays.sort(student);
         for (Student s : student) {
             System.out.print(s.getName() + " ");
         }
 
         System.out.println("\n ---- Comparator ----");
+        Comparator<Student> ageComparator = (s1, s2) -> {
+            if (s1.getAge() > s2.getAge())
+                return 1;
+
+            else if (s1.getAge() < s2.getAge())
+                return -1;
+
+            else
+                return 0;
+        };
+        Arrays.sort(student, ageComparator);
+        for (Student s : student) {
+            System.out.print(s.getName() + " is "+s.getAge()+"; ");
+        }
+        System.out.println("\nSee Above Result");
+
         Comparator<Student> studentComparator = (s1, s2) -> {
             if (s1.getAge() > s2.getAge()) {
                 return 1;
@@ -147,6 +193,18 @@ public class ComparableAndComparator {
 
 
         System.out.println("Comparable Lambda");
+        Comparable<String> stCom = k -> {
+            if (k.equals("Saad"))
+                return 1;
+            else
+                return -1;
+        };
+        System.out.println(stCom.compareTo("Fahad"));
+        System.out.println(stCom.compareTo("Saad"));
+
+
+        System.out.println("another ex");
+
         Comparable<Integer> comparable = k -> k.compareTo(2);
         System.out.println(comparable.compareTo(5));
         System.out.println(comparable.compareTo(1));
@@ -169,8 +227,6 @@ public class ComparableAndComparator {
         System.out.println(a);
     }
 
-    // Once go through page 22 and 23 of Java notes
-    //
     // custom class which we wanted to sort through Arrays.sort(). That class need to implement
     // Comparable and the override compareTo() method
     // Now Arrays.sort() will use overrided compareTo() method for default sorting. While if we want to sort in some other

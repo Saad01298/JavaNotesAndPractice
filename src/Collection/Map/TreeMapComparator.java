@@ -16,8 +16,7 @@ public class TreeMapComparator {
 
             // Creating an empty TreeMap
             NavigableMap<Integer, String> treemap
-                    = new TreeMap<Integer, String>(
-                    Collections.reverseOrder());
+                    = new TreeMap<Integer, String>(Collections.reverseOrder());
 
             // Populating TreeMap
             // using put() method

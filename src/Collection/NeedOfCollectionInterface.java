@@ -14,7 +14,7 @@ public class NeedOfCollectionInterface {
         A [] a = new A[3];
         a[0] = new A();
         a[1] = new A();
-        // a[2] = new B(); it will give error
+//        a[2] = new B(); // it will give error
 
         // Solution
         Object [] objects = new Object[3];

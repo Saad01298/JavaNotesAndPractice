@@ -80,7 +80,7 @@ class Boy extends Person {
 public class Multi_Inheritance implements B, C {
     @Override
     public int show(int a) {
-        System.out.println("First + " + a);
+        System.out.println("First from MI + " + a);
 
         int x = B.super.show(a);
         int y = C.super.show(a);

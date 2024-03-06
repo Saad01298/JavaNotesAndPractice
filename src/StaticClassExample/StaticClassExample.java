@@ -29,14 +29,18 @@ class A {
         a=3;
     }
 
-    //A.B.C c = new B.C();  // if C is not static, then this is error
+    // A.B.C c = new B.C();  // if C is not static, then this is error
 
-    static class B extends asd implements abs {
+    static class B {
         A obj = new A();
-        //obj.a =  4;     error
+        //obj.a =  4;     //error
 
         int s = 5;
         static int p = 4;
+
+        int getDd() {return s;}
+        static int getD() {return 1;}
+
 
         class C {
             int c = 5;
@@ -45,6 +49,8 @@ class A {
             public int getC() {
                 return c;
             }
+
+            static void method() {}
         }
 
         C obj1 = new C();
@@ -56,7 +62,6 @@ public class StaticClassExample {
     public static void main(String[] args) {
 
         asd.getData();
-
 
         A.B b = new A.B();
         b.s = 5;

@@ -26,6 +26,20 @@ class ThreadSafeSingleton {
     }
 }
 
+
+class Last {
+    private static volatile Last l;
+    private Last() {}
+
+    Last getTheOnlyObject() {
+        if (l==null) {
+            synchronized (Last.class) {
+                l = new Last();
+            }
+        }
+        return l;
+    }
+}
 /*
 
 The implementation provided uses a technique called "lazy initialization," which means that the instance of the
