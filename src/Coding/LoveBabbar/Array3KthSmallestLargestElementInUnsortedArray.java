@@ -17,27 +17,23 @@ public class Array3KthSmallestLargestElementInUnsortedArray {
         To implement Max Heap, we use Collections.reverseOrder() method.
         */
 
-        PriorityQueue<Integer> minHeap = new PriorityQueue<Integer>();
-        PriorityQueue<Integer> maxHeap = new PriorityQueue<Integer>(Collections.reverseOrder());
+        PriorityQueue<Integer> minHeap1 = new PriorityQueue<>();
+        for (int i = 0; i < arrayList.size(); i++)
+            minHeap1.add(arrayList.get(i));
 
-        for (int i = 0; i < arrayList.size(); i++) {
-            minHeap.add(arrayList.get(i));
-            maxHeap.add(arrayList.get(i));
+        for (int i = 0; i < k-1; i++)
+            minHeap1.remove();
 
-            // because we are removing when size > k, so everytime the smallest element will be removed
-            // and at the end, we will get kth largest element as root node
-            if (minHeap.size()>k)
-                minHeap.remove();
+        System.out.print("kth smallet element => "+minHeap1.remove()+"\n");
 
-            // because we are removing when size > k, so everytime the largest element will be removed
-            // and at the end, we will get kth smallest element as root node
-            if (maxHeap.size()>k)
-                maxHeap.remove();
-        }
 
-        arrayList = (ArrayList<Integer>) arrayList.stream().sorted().collect(Collectors.toList());
-        arrayList.stream().forEach(q->System.out.print(q+" "));
+        PriorityQueue<Integer> maxHeap1 = new PriorityQueue<>(Collections.reverseOrder());
+        for (int i = 0; i < arrayList.size(); i++)
+            maxHeap1.add(arrayList.get(i));
 
-        System.out.println("\n"+k+"'th largest = "+minHeap.peek()+"\n"+k+"'th smallest = "+maxHeap.peek());
+        for (int i = 0; i < k-1; i++)
+            maxHeap1.remove();
+
+        System.out.print("kth largest element => "+maxHeap1.remove());
     }
 }

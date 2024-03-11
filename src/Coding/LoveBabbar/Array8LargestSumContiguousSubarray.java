@@ -5,8 +5,10 @@ import java.util.List;
 
 public class Array8LargestSumContiguousSubarray {
     public static void main(String[] args) {
-        ArrayList<Integer> arrayList = new ArrayList<>(List.of(5,1,2,-80,6,3,-5,10,-20));
-        int maxSum = Integer.MIN_VALUE, sum = 0, start = 0, end = 0, s = 0;
+        ArrayList<Integer> arrayList = new ArrayList<>(List.of(-10,5,1,2,-80,6,3,-5,10,-20));
+        int maxSum = Integer.MIN_VALUE;
+        int sum = 0;
+        int s = 0, start = 0, end = 0;
 
         for (int i = 0; i < arrayList.size(); i++) {
             sum = sum + arrayList.get(i);
@@ -24,5 +26,6 @@ public class Array8LargestSumContiguousSubarray {
         }
 
         System.out.print("Sum: "+maxSum+"\nStart: "+start+"\nEnd: "+end);
+
     }
 }
