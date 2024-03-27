@@ -1,6 +1,10 @@
 package LoadingRidingHiding;
 
 class A {
+
+    A() {
+        System.out.println("A Constructor");
+    }
     int method1 (int a, char b) {       // Overloading
         System.out.println("A Int + Char");
         return 0;
@@ -15,15 +19,15 @@ class A {
         return true;
     }*/
 
-    int method1 (char a) {
-        System.out.println("A Char");
-        return 0;
-    }
-
-    int method1 (float a) {
-        System.out.println("A Float");
-        return 0;
-    }
+//    int method1 (char a) {
+//        System.out.println("A Char");
+//        return 0;
+//    }
+//
+//    int method1 (float a) {
+//        System.out.println("A Float");
+//        return 0;
+//    }
 
     //static void method1 (int a) {}      it will be an error
 
@@ -52,9 +56,61 @@ class B extends A {
     }
 
 
-
     //static int method1 (float a) {} it will give error
 
+}
+
+class Person {
+    protected int getAge() {
+        return 28;
+    }
+
+    private int getData() {
+        return 9;
+    }
+
+    public void getY() {
+
+    }
+
+}
+
+class Student extends Person {
+//    @Override
+//    void getY() { // default can't override public
+//
+//    }
+
+
+//    @Override
+//    protected void getY() { // protected can't override public
+//
+//    }
+
+//    @Override
+//    private int getAge() { // private can't override protected
+//        return super.getAge();
+//    }
+
+//    @Override
+//    public int getAge() { // public can override protected
+//        return super.getAge();
+//    }
+
+//    @Override
+//    protected int getAge() { // protected can override protected
+//        return super.getAge();
+//    }
+
+//    @Override
+//    int getAge() { // default can't override protected
+//        return super.getAge();
+//    }
+
+//    @Override
+//    int getData() { // private can't be overridden
+//        return 9;
+//    }
 }
 
 public class LoadingRidingHiding {
@@ -62,7 +118,7 @@ public class LoadingRidingHiding {
         A a = new A();
         a.method1(1);
         a.method1('1');
-        a.method1((float) 1.1);
+//        a.method1((float) 1.1);
         A.method2(2);
 
         System.out.println("Checking B");

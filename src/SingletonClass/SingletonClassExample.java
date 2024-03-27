@@ -131,3 +131,44 @@ class Singleton {
         this.a = a;
     }
 }*/
+
+
+
+
+
+
+class AnotherS {
+    static private AnotherS s = new AnotherS();
+    int a;
+    private AnotherS() {
+
+    }
+
+    static AnotherS getInstance() {
+        return s;
+    }
+
+
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

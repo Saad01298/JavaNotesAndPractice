@@ -13,6 +13,10 @@ class A {
         System.out.println("A Constructor");
     }
 
+    A(int a) {
+        System.out.println("Value passed = "+a);
+    }
+
 }
 
 class B extends A {
@@ -25,6 +29,7 @@ class B extends A {
     }
 
     B() {
+        super(2); // remove this and see result
         System.out.println("B Constructor");
     }
 }

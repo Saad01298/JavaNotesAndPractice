@@ -1,6 +1,8 @@
 package ComparableAndComparator;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.Comparator;
+import java.util.List;
 
 class EmployeeNew implements Comparable<EmployeeNew>{
     private int id;
@@ -33,7 +35,7 @@ class EmployeeNew implements Comparable<EmployeeNew>{
     }
 }
 
-class Student {
+class Student implements Comparable<Student> {
     private int rollNo;
     private int age;
     private String name;
@@ -77,6 +79,22 @@ class Student {
     public void setRandom(String random) {
         this.random = random;
     }
+
+    @Override
+    public int compareTo(Student student) {
+        if (this.getAge() > student.getAge()) {
+            return 1;
+        } else if (this.getAge() < student.getAge()) {
+            return -1;
+        } else {
+            if (this.getRollNo() > student.getRollNo()) {
+                return 1;
+            } else {
+                return -1;
+            }
+        }
+    }
+
 }
 
 public class ComparableAndComparator {
@@ -128,10 +146,35 @@ public class ComparableAndComparator {
         student[0] = new Student(3, 26,"Saad", "sa");
         student[1] = new Student(16, 27, "Fahad", "fa");
         student[2] = new Student(30, 22, "Waji", "wa");
-        student[3] = new Student(4, 28, "Jaza", "ja");
+        student[3] = new Student(4, 27, "Jaza", "ja");
         student[4] = new Student(19, 27, "Umar", "ua");
 
-//        Arrays.sort(student);
+        List<Student> list = new ArrayList<>();
+        list.add(new Student(3, 26,"Saad", "sa"));
+        list.add(new Student(16, 27, "Fahad", "fa"));
+        list.add(new Student(30, 22, "Waji", "wa"));
+        list.add(new Student(4, 27, "Jaza", "ja"));
+        list.add(new Student(19, 27, "Umar", "ua"));
+
+        System.out.println("Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans Ans ");
+        list.stream()
+                .sorted((s1, s2)->{
+                    if (s1.getAge() > s2.getAge()) {
+                        return 1;
+                    } else if (s1.getAge() < s2.getAge()) {
+                        return -1;
+                    } else {
+                        if (s1.getRollNo() > s2.getRollNo()) {
+                            return 1;
+                        } else {
+                            return -1;
+                        }
+                    }
+                })
+                .forEach(System.out::println);
+
+
+        Arrays.sort(student);
         for (Student s : student) {
             System.out.print(s.getName() + " ");
         }
@@ -149,19 +192,22 @@ public class ComparableAndComparator {
         };
         Arrays.sort(student, ageComparator);
         for (Student s : student) {
-            System.out.print(s.getName() + " is "+s.getAge()+"; ");
+            System.out.print(s.getAge() + " is "+s.getRollNo()+"; ");
         }
-        System.out.println("\nSee Above Result");
+        System.out.println("\nSee Above Result %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%^^^^^^^^^%%%%%%%");
 
         Comparator<Student> studentComparator = (s1, s2) -> {
             if (s1.getAge() > s2.getAge()) {
                 return 1;
-            }
-            else if (s1.getAge() < s2.getAge()) {
+            } else if (s1.getAge() < s2.getAge()) {
                 return -1;
+            } else {
+                if (s1.getRollNo() > s2.getRollNo()) {
+                    return 1;
+                } else {
+                    return -1;
+                }
             }
-            else
-                return 0;
         };
 
         /*Comparator<Student> studentComparator1 = (s1, s2) -> s1.getName().compareTo(s2.getName());
@@ -170,9 +216,10 @@ public class ComparableAndComparator {
 
         Arrays.sort(student, studentComparator);
         for (Student s : student) {
-            System.out.print(s.getName() + " ");
+            System.out.print(s.getAge() + " is "+s.getRollNo()+"; ");
         }
 
+        System.out.println("");
         Comparator<Student> studentComparator1 = (s1,s2) -> {
             if (s1.getRollNo()>s2.getRollNo())
                 return 1;
@@ -210,6 +257,13 @@ public class ComparableAndComparator {
         System.out.println(comparable.compareTo(1));
         System.out.println(comparable.compareTo(2));
 
+        Comparable<Integer> xyz = k -> {
+            if (k > 2)
+                return 1;
+            else
+                return -1;
+        };
+
 
         Comparable<Student> studentComparable = s -> {
             if (s.getAge()>1) {
@@ -220,7 +274,7 @@ public class ComparableAndComparator {
         };
 
         System.out.println("Lets check ------------");
-        EmployeeNew employeeNew = new EmployeeNew(10, "Ami");
+        EmployeeNew employeeNew = new EmployeeNew(10, "pmi");
         int a = employeeNew.compareTo(new EmployeeNew(19, "umi"));
         System.out.println(a);
         a = employeeNew.getName().compareTo("asd");
