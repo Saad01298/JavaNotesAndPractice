@@ -31,8 +31,8 @@ public class InstantiatedStaticClass {
 }
 
 /*
-A static inner class can be instantiated without the need for an instance of the outer class. In general, an Inner class is a part
-of nested class, called Non-static nested classes in Java. The types of inner classes are member inner class, anonymous inner class,
-and local inner class.
+A static inner class can be instantiated without the need for an instance of the outer class. In general, an Inner
+class is a part of nested class, called Non-static nested classes in Java. The types of inner classes are member
+inner class, anonymous inner class, and local inner class.
 
  */

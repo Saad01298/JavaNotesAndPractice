@@ -15,17 +15,24 @@ class ThreadThroughRunnable implements Runnable {
 
 public class RunnableExample {
     public static void main(String[] args) {
-        for (int i = 0; i < 5; i++) {
-            Thread thread = new Thread(new ThreadThroughRunnable());
-            thread.start();
-        }
+//        for (int i = 0; i < 5; i++) {
+//            Thread thread = new Thread(new ThreadThroughRunnable());
+//            thread.start();
+//        }
 
         // This won't create a new thread
-        Runnable r = () -> {System.out.println("Saad Ali");};
+        Runnable r = () -> {
+//            System.out.println("Saad Ali");
+            System.out.println(
+                    "Thread " + Thread.currentThread().getName() + " is running"
+            );
+        };
         r.run();
 
         // For creating a new thread use below code
-        Thread thread = new Thread(r);
-        thread.start();
+        for (int i = 0; i < 5; i++) {
+            Thread thread = new Thread(r);
+            thread.start();
+        }
     }
 }

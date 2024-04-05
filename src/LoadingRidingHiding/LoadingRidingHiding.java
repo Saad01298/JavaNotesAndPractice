@@ -115,6 +115,9 @@ class Student extends Person {
 
 public class LoadingRidingHiding {
     public static void main(String[] args) {
+
+
+
         A a = new A();
         a.method1(1);
         a.method1('1');

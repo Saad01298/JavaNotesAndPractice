@@ -8,6 +8,7 @@ class Superclass {
 }
 
 class Subclass extends Superclass {
+//    @Override // Can't write it
     static void staticMethod() {
         System.out.println("Static method in Subclass");
     }
@@ -19,13 +20,8 @@ public class OverHideStaticMethod {
         Superclass obj2 = new Subclass();
         Subclass obj3 = new Subclass();
 
-        // Calling staticMethod using superclass reference
-        obj1.staticMethod(); // Output: Static method in Superclass
-
-        // Calling staticMethod using superclass reference assigned with subclass object
-        obj2.staticMethod(); // Output: Static method in Superclass
-
-        // Calling staticMethod using subclass reference assigned with subclass object
-        obj3.staticMethod(); // Output: Static method in Subclass
+        obj1.staticMethod();
+        obj2.staticMethod();
+        obj3.staticMethod();
     }
 }

@@ -51,7 +51,7 @@ thread safety.
 
 
 class IamSingleton {
-    static IamSingleton iamSingleton = new IamSingleton();
+    private static final IamSingleton iamSingleton = new IamSingleton();
     private IamSingleton () {}
     public static IamSingleton getIamSingleton () {
         return iamSingleton;
@@ -69,7 +69,7 @@ class IamSingleton {
 }
 
 class Singleton {
-    static Singleton singleton = new Singleton();
+    private final static Singleton singleton = new Singleton();
     private Singleton () {}
 
     public static Singleton getSingleton () {
@@ -87,6 +87,8 @@ class Singleton {
     }
 
 }
+
+
 public class SingletonClassExample {
     public static void main(String[] args) {
         IamSingleton iamSingleton = IamSingleton.getIamSingleton();
@@ -107,8 +109,6 @@ public class SingletonClassExample {
         singleton2.setA(5);
         System.out.println(singleton1.getA());
 
-        Singleton.singleton.setA(12);
-        System.out.println(singleton1.getA());
     }
 }
 /*

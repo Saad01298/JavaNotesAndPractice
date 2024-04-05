@@ -61,13 +61,15 @@ class A {
 public class StaticClassExample {
     public static void main(String[] args) {
 
-        asd.getData();
+//        asd.getData();
 
         A.B b = new A.B();
-        b.s = 5;
-        b.obj1.c = 5;
-        b.obj1.g = 2;    // Can't access private
-        b.obj.a = 3;
+//        b.s = 5;
+//        b.obj1.c = 5;
+//        b.obj1.g = 2;    // Can't access private
+//        b.obj.a = 3;
+        int d = b.getDd();
+        System.out.println(d);
 
         int p = A.B.p;
 

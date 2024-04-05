@@ -1,12 +1,20 @@
 package StreamExample;
 
 import java.util.*;
+import java.util.concurrent.atomic.AtomicInteger;
 import java.util.stream.Collectors;
 import java.util.stream.IntStream;
 import java.util.stream.Stream;
 
 public class Stream_Example {
     public static void main(String[] args) {
+
+        AtomicInteger x = new AtomicInteger();
+        List<Integer> forAtomic = Arrays.asList(1,6,2,9,3,4);
+        forAtomic.stream().forEach(k->{
+            x.getAndIncrement();
+        });
+
         List<Integer> values = Arrays.asList(2,1,7,6,5,4,3,4);
         Stream<Integer> s = values.stream();
         //s.sorted();
@@ -21,8 +29,8 @@ public class Stream_Example {
         Arrays.stream(arr).filter(a -> a > 3).sorted().forEach(System.out::print);
 
         // Why below code giving error?
-        //List<Integer> list = Arrays.stream(arr).filter(a -> a > 4).sorted().collect(Collectors.toList());
-        //List<Integer> list = Arrays.stream(arr).filter(a -> a > 4).sorted().collect(Collectors.toCollection(List::new));
+//        List<Integer> list = Arrays.stream(arr).filter(a -> a > 4).sorted().collect(Collectors.toList());
+//        List<Integer> lis4t = Arrays.stream(arr).filter(a -> a > 4).sorted().collect(Collectors.toCollection(List::new));
 
         Stream<Integer> stream = Stream.of(1,2,3);
 
@@ -30,14 +38,14 @@ public class Stream_Example {
         Stream<Integer> stream1 = Stream.iterate(1, k -> (k*2)+1).limit(10);
         stream1.forEach(k->System.out.print(k+" "));
 
-        System.out.println("");
+        System.out.println("Hello Random");
         Stream.generate(() -> new Random().nextInt(20)).limit(10).forEach(k->System.out.print(k+" "));
 
 
         // It ensures that the stream stops producing elements once an element greater than 500 is encountered.
         // This is achieved using the takeWhile method introduced in Java 9.
         System.out.println("\nTake While");
-        Stream.generate(()->(new Random()).nextInt(1000)).takeWhile(n->n<=500).forEach(k->System.out.print(k+" "));
+        Stream.generate(()->(new Random()).nextInt(1000)).takeWhile(n->n>=500).forEach(k->System.out.print(k+" "));
 
         // Instead of range, if rangeClosed is used, then starting and ending values will also be considered
         System.out.println("\nRange");

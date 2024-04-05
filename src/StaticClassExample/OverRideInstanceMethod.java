@@ -21,15 +21,8 @@ public class OverRideInstanceMethod {
         InstanceSuperclass obj2 = new InstanceSubclass();
         InstanceSubclass obj3 = new InstanceSubclass();
 
-        // Calling instanceMethod using superclass reference
-        obj1.instanceMethod(); // Output: Instance method in Superclass
-
-        // Calling instanceMethod using superclass reference assigned with subclass object
-        obj2.instanceMethod(); // Output: Instance method in Subclass
-
-        // Calling instanceMethod using subclass reference assigned with subclass object
-        obj3.instanceMethod(); // Output: Instance method in Subclass
-
-
+        obj1.instanceMethod();
+        obj2.instanceMethod();
+        obj3.instanceMethod();
     }
 }
