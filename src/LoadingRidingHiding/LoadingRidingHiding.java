@@ -15,6 +15,7 @@ class A {
         return 0;
     }
 
+
     /*boolean method1 (int a) {         it will be an error     !Important!
         return true;
     }*/
@@ -38,9 +39,12 @@ class A {
     void method3 () {
         System.out.println("A Method 3");
     }
+
 }
 
 class B extends A {
+
+
     void method3 () {                                               // Overriding
         System.out.println("B Method 3");
     }
@@ -113,10 +117,22 @@ class Student extends Person {
 //    }
 }
 
+class Interview {
+    void getData(Boolean str) {
+        System.out.println("String");
+    }
+
+    void getData(String x) {
+        System.out.println("Character");
+    }
+}
+
 public class LoadingRidingHiding {
     public static void main(String[] args) {
 
-
+        Interview interview = new Interview();
+        interview.getData(null);
+        interview.getData(null);
 
         A a = new A();
         a.method1(1);

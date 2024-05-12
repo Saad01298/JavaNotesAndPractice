@@ -9,9 +9,11 @@ import java.util.stream.Stream;
 public class Stream_Example {
     public static void main(String[] args) {
 
+        final int[] y = {0};
         AtomicInteger x = new AtomicInteger();
         List<Integer> forAtomic = Arrays.asList(1,6,2,9,3,4);
         forAtomic.stream().forEach(k->{
+            y[0]++;
             x.getAndIncrement();
         });
 
@@ -52,6 +54,21 @@ public class Stream_Example {
         IntStream.range(0,10).forEach(System.out::print);
 
         List<Integer> list = Arrays.asList(1,6,2,9,3,4);
+
+        final int sum [] = {0};
+        list.stream().filter(k->k%2==0).forEach(k->{
+            sum[0] = sum[0] + k;
+        });
+
+        System.out.println("++++++++++++++++++++++++++ Answer is +=->"+sum[0]);
+
+        AtomicInteger p = new AtomicInteger();
+        list.stream().filter(k->k%2==0).forEach(k->{
+            p.set(p.get() + k);
+        });
+
+        System.out.println("++++++++++++++++++++++++++ Answer is +=->"+p.get());
+
         List<Integer> list2 = list.stream().filter(k-> {
             if (k%2 == 0)
                 return true;

@@ -161,8 +161,6 @@ class Node {
             if (x >= h)
                 break;
         }
-
-
     }
 }
 

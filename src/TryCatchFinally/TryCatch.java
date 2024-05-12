@@ -1,6 +1,11 @@
 package TryCatchFinally;
 
+class sample {
+
+}
 public class TryCatch {
+
+
 
     private static int getData() {
         int a = 4;
@@ -10,6 +15,8 @@ public class TryCatch {
         try {
             c = a/b;
         } catch (Exception e) {
+            throw new RuntimeException();
+        } catch (Throwable e) {
             System.out.println(e);
         }
 

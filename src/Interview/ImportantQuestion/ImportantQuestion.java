@@ -1,5 +1,7 @@
 package Interview.ImportantQuestion;
 
+import java.io.IOException;
+
 interface A {
     default void getD() {System.out.println("getD from A");}
     default void fun () {
