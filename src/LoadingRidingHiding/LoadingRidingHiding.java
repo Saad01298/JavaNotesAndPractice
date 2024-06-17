@@ -127,12 +127,30 @@ class Interview {
     }
 }
 
+class Parent {
+    Parent(int x) {}
+
+    private Parent() {}
+}
+
+class Child extends Parent {
+    Child() {
+        super(3);
+    }
+}
+
+class LetsOverrideMain extends LoadingRidingHiding {
+    public static void main(String[] args) {
+
+    }
+}
 public class LoadingRidingHiding {
+
     public static void main(String[] args) {
 
         Interview interview = new Interview();
-        interview.getData(null);
-        interview.getData(null);
+//        interview.getData(null);
+//        interview.getData(null);
 
         A a = new A();
         a.method1(1);

@@ -46,6 +46,13 @@ public class HashMap_Example {
             System.out.print(e.getValue()+" ");
         }
 
+        Iterator<Map.Entry<String, Integer>> itr;
+        for (itr = map.entrySet().iterator(); itr.hasNext();) {
+            Map.Entry<String, Integer> next = itr.next();
+            System.out.println(next.getKey());
+            System.out.println(next.getValue());
+        }
+
         System.out.println("\nIterator");
         for (Iterator<Map.Entry<String,Integer>> iterator = map.entrySet().iterator(); iterator.hasNext();) {
             System.out.print(iterator.next().getValue()+" ");
