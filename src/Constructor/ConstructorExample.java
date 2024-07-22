@@ -1,5 +1,16 @@
 package Constructor;
 
+class Sample {
+    Sample(int x) {
+
+    }
+
+
+}
+//class Rich extends Sample {
+//
+//}
+
 class A {
     static {
         System.out.println("A Static Initializer");

@@ -28,5 +28,8 @@ public class LinkedHashSetExample {
         hs.add(2);
 
         hs.stream().forEach(k->System.out.print(k+", "));
+
+        LinkedHashSet<Integer> l = new LinkedHashSet<>();
+        l.add(20);
     }
 }

@@ -7,43 +7,72 @@ import java.util.concurrent.Future;
 
 public class FutureExample {
     public static void main(String[] args) throws ExecutionException, InterruptedException {
-        ExecutorService executorService = Executors.newFixedThreadPool(10);
-
-        System.out.println("Before Future");
-
-        Future<Integer> future = executorService.submit(()->{ // If using .execute(), then remember that Runnable cannot throw checked exceptions.
-
-            System.out.println("Thread: " + Thread.currentThread().getName());
-            System.out.println("Inside Future");
-            try {
-                Thread.sleep(3000);
-                System.out.println("After Sleep");
-                return 2;
-            } catch (InterruptedException e) {
-                throw new RuntimeException(e);
-            }
-        });
-
-        System.out.println("After Future");
-
-        System.out.println("Thread: " + Thread.currentThread().getName());
-
-        Integer integer = future.get();
-        System.out.println(integer);
-
-        System.out.println("End Future");
-
-        System.out.println("Thread: " + Thread.currentThread().getName());
 
         System.out.println("Before Loop");
         long startTime = System.currentTimeMillis();
         while (true) {
             long currTime = System.currentTimeMillis();
-            if (currTime - startTime > 2000) {
+            if (currTime - startTime > 500) {
                 break;
             }
         }
         System.out.println("After Loop");
+
+        ExecutorService executorService = Executors.newFixedThreadPool(9);
+
+        System.out.println("Before 1st initialization");
+
+        Future<Integer> inside_es = null;
+
+        inside_es = executorService.submit(() -> {
+            System.out.println("Start ES 1 "+Thread.currentThread().getId());
+            try {
+                Thread.sleep(1000);
+            } catch (InterruptedException e) {
+                System.out.println(e.getMessage());
+            }
+            return 2;
+        });
+
+        System.out.println("After 1st initialization");
+
+        inside_es = executorService.submit(()->{
+            System.out.println("Start ES 2 "+Thread.currentThread().getId());
+            try {
+                Thread.sleep(2000);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+            return 3;
+        });
+
+
+//        System.out.println("Main: "+Thread.currentThread().getId());
+
+        Integer integer = inside_es.get();
+
+        inside_es = executorService.submit(()->{
+            System.out.println("Start ES 3 "+Thread.currentThread().getId());
+            try {
+                Thread.sleep(3000);
+            } catch (Exception e) {
+                System.out.println(e.getMessage());
+            }
+            return 5;
+        });
+
+        System.out.println("After get 1");
+        System.out.println("Main 2: "+Thread.currentThread().getId());
+        System.out.println("Before get 2");
+
+
+        System.out.println(integer);
+
+        integer = inside_es.get();
+
+        System.out.println("Future Completed");
+
+        System.out.println(integer);
 
     }
 }

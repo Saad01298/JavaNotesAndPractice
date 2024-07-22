@@ -20,11 +20,13 @@ public class RunnableExample {
 //            thread.start();
 //        }
 
+
+
         // This won't create a new thread
         Runnable r = () -> {
 //            System.out.println("Saad Ali");
             System.out.println(
-                    "Thread " + Thread.currentThread().getName() + " is running"
+                    "Lambda Thread " + Thread.currentThread().getId() + " is running"
             );
         };
         r.run();

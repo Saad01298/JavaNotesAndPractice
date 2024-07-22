@@ -1,10 +1,20 @@
 package Immutable;
 
+import java.lang.reflect.GenericArrayType;
+import java.lang.reflect.Type;
+
 // Normal class
 public class ImmutableClassExample {
     public static void main(String[] args) {
         String a = "Hello";
         System.out.println(a);
+
+        GenericArrayType genericArrayType = new GenericArrayType() {
+            @Override
+            public Type getGenericComponentType() {
+                return null;
+            }
+        };
 
         a = a + " Java";
         System.out.println(a);

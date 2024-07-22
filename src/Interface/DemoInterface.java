@@ -41,8 +41,38 @@ class AndroidPhone implements Phone{
     }
 }
 
+
+interface Testing {
+    static public int getData() {
+        return 9;
+    }
+
+    default int dontGetData() {
+        return 7;
+    }
+}
+
+//sealed class Shapes permits Circle, Square {
+//
+//}
+//
+//non-sealed class Circle extends Shapes {
+//
+//}
+
+//final class Square extends Shapes {
+//
+//}
+//
+//class Triangle extends Shapes {
+//
+//}
+
 public class DemoInterface {
     public static void main(String[] args) {
+        int data = Testing.getData();
+
+
         Phone P = new AndroidPhone();
         P.call(7);
         P.message();

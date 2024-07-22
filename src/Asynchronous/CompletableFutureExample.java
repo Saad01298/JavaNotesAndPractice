@@ -52,30 +52,31 @@ public class CompletableFutureExample {
 //        CompletableFutureExample.combinedCompletableFuture();
 //        CompletableFutureExample.chainThem();
 
+
         // this will create 10 threads and if I use service.submit() multiple times then 10 thread will handle those async
-        // tasks but if tasks increased too much then also our count of thread handling them will remain 10 i.e. certain tasks
+        // tasks and if tasks increased too much then also our count of thread handling them will remain 10 i.e. certain tasks
         // will queue up. And if we had 0 thread instead of 10 then, then it will throw exception
         ExecutorService executorService = Executors.newFixedThreadPool(10);
 
         CompletableFuture<List<Integer>> completableFuture = CompletableFuture.supplyAsync(() -> {
             // do api call (i.e. async task)
-            System.out.println("Thread: " + Thread.currentThread().getName());
+            System.out.println("Saad: " + Thread.currentThread().getName());
             try {
                 Thread.sleep(3000);
             } catch (InterruptedException e) {
                 e.printStackTrace();
             }
             return List.of(1, 2, 3, 4, 6);
-        }, executorService);
+        });
 
         System.out.println("Before get/thenAccept");
 
-        List<Integer> integers = completableFuture.get();
-        System.out.println(integers);
+//        List<Integer> integers = completableFuture.get();
+//        System.out.println(integers);
 
-//        completableFuture.thenAccept((data)->{
-//            System.out.println(data);
-//        });
+        completableFuture.thenAccept((data)->{
+            System.out.println(data);
+        });
 
         System.out.println("I am at end");
 
