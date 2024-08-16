@@ -15,7 +15,6 @@ class Sample {
 class Rich extends Sample {
     Rich() {
         super.getData();
-        Sample.super.s;
     }
 }
 
