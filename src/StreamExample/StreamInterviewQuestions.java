@@ -255,8 +255,30 @@ public class StreamInterviewQuestions {
                 new Student(10, "Shubham", "Pandey", 76, "Male", "Instrumentation Engineering", 2017, "Mumbai", 98)
         );
 
+        // Sample for idea:
+        System.out.println("Sample for idea");
+        Map<String, List<Student>> sample = list.stream().collect(Collectors.groupingBy(Student::getGender));
+        Iterator<Map.Entry<String, List<Student>>> it;
+        for (it = sample.entrySet().iterator(); it.hasNext();) {
+            Map.Entry<String, List<Student>> next = it.next();
+
+            System.out.println("Key: "+next.getKey()+" => Value: "+next.getValue());
+        }
+
+
+        // Sample 2 for idea:
+        System.out.println("\n\nSample for idea");
+        Map<String, Double> collect3 = list.stream()
+                .collect(Collectors
+                        .groupingBy(
+                                Student::getGender,
+                                Collectors.averagingInt(k -> k.getAge())
+                        )
+                );
+        System.out.println(collect3);
+
         // 1: Find list of students whose first name starts with alphabet A
-        System.out.println("1:");
+        System.out.println("\n\n1:");
         List<Student> updatedList1 =  list.stream().filter(k->k.getFirstName().startsWith("A")).collect(Collectors.toList());
         updatedList1.forEach(System.out::println);
 

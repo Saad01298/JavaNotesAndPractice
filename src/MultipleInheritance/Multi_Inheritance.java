@@ -1,5 +1,22 @@
 package MultipleInheritance;
 
+
+
+class Saad {
+
+}
+
+class Sadiq extends Saad {
+
+}
+
+
+
+
+
+
+
+
 interface C {
     default int show(int a){
         System.out.println("C + " + a);

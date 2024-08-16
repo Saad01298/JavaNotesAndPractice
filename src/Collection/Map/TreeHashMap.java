@@ -39,29 +39,34 @@ public class TreeHashMap {
     // Calling constructor inside main()
     static void Example2ndConstructor()
     {
-        TreeMap<Student, Integer> tree_map = new TreeMap<Student, Integer>(new Comparator<Student>() {
-            @Override
-            public int compare(Student a, Student b) {
-                return a.rollno - b.rollno;
-            }
-        });
+        Map<Integer, Integer> treeMap = new TreeMap<>();
+//        treeMap.put(null, 2);
+        treeMap.put(2,null);
 
-        // Mapping string values to int keys
-        tree_map.put(new Student(111, "bbbb", "london"), 2);
-        tree_map.put(new Student(131, "aaaa", "nyc"), 3);
-        tree_map.put(new Student(101, "cccc", "jaipur"), 1);
 
-        // Printing the elements of TreeMap
-        System.out.println("TreeMap: " + tree_map);
+//        TreeMap<Student, Integer> tree_map = new TreeMap<Student, Integer>(new Comparator<Student>() {
+//            @Override
+//            public int compare(Student a, Student b) {
+//                return a.rollno - b.rollno;
+//            }
+//        });
+//
+//        // Mapping string values to int keys
+//        tree_map.put(new Student(111, "bbbb", "london"), 2);
+//        tree_map.put(new Student(131, "aaaa", "nyc"), 3);
+//        tree_map.put(new Student(101, "cccc", "jaipur"), 1);
+//
+//        // Printing the elements of TreeMap
+//        System.out.println("TreeMap: " + tree_map);
     }
 
     // Main driver method
     public static void main(String[] args)
     {
 
-        System.out.println("TreeMap using "
-                + "TreeMap(Comparator)"
-                + " constructor:\n");
+//        System.out.println("TreeMap using "
+//                + "TreeMap(Comparator)"
+//                + " constructor:\n");
         Example2ndConstructor();
     }
 }

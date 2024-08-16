@@ -1,12 +1,31 @@
 package Asynchronous;
 
-import java.util.concurrent.ExecutionException;
-import java.util.concurrent.ExecutorService;
-import java.util.concurrent.Executors;
-import java.util.concurrent.Future;
+import java.util.concurrent.*;
 
 public class FutureExample {
     public static void main(String[] args) throws ExecutionException, InterruptedException {
+
+
+        System.out.println("By");
+
+        ExecutorService es = Executors.newFixedThreadPool(5);
+        Future<Integer> submit = es.submit(() -> {
+            Thread.sleep(999999);
+            return 0;
+        });
+
+        Integer i;
+        try {
+            TimeUnit timeUnit = TimeUnit.SECONDS;
+             i = submit.get(5,timeUnit);
+        } catch (TimeoutException e) {
+            i = 9;
+            System.out.println(e.getMessage());
+        }
+
+        System.out.println("i value => "+i);
+
+        System.out.println("\n\n\n\n\nHello");
 
         System.out.println("Before Loop");
         long startTime = System.currentTimeMillis();

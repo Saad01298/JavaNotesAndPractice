@@ -29,22 +29,43 @@ class Person {
 
     @Override
     public boolean equals(Object o) {
+        System.out.println("I am equals");
         if (this == o) return true;
         if (o == null || getClass() != o.getClass()) return false;
         Person person = (Person) o;
-//        return age == person.age && Objects.equals(name, person.name); default implementation
-        return age == person.age; // our implementation
+        return name.equals(person.name);
     }
 
     @Override
     public int hashCode() {
-//        int r = Objects.hash(name, age); // default implementation which can handle most of the collisions but not all
+        System.out.println("I am hashCode");
         int r = Objects.hash(age); // our implementation which might not handle many of the collisions
         return r;
     }
 }
 public class HashMapExamples {
     public static void main(String[] args) {
+
+        Map<Person, Integer> hashMap4 = new HashMap<>();
+        Person e1 = new Person("Sadiq", 25);
+        Person e2 = new Person("Saad", 25);
+
+        hashMap4.put(e2, 20);
+        Integer put = hashMap4.put(e1, 98);
+        System.out.println(put);
+        System.out.println(hashMap4.size());
+
+        hashMap4.get(e2);
+
+        System.out.println("+++++++++++++++++++++++++++++++++++++++++++++");
+
+
+
+
+
+
+
+
 
         String s3 = "FB"; // Hash code: 2236
         String s4 = "Ea"; // Hash code: 2236

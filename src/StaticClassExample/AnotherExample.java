@@ -13,7 +13,7 @@ class Child {
     static class fg {
         int g = 3;
         static void method() {
-
+            int x = 6;
         }
 
         void me() {
@@ -23,9 +23,12 @@ class Child {
 }
 
 public class AnotherExample {
+
     public static void main(String[] args) {
 
         Child child = new Child();
         System.out.println(child.y);
     }
 }
+
+

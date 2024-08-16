@@ -129,6 +129,7 @@ public class ComparableAndComparator {
 //            System.out.print(e.getId() + " : " + e.getName() + ", ");
 //        }
 
+        // but if we don't want to implement Comparable Interface then we can use Comparator
         Comparator<EmployeeNew> idCom = (e1, e2) -> {
             if (e1.getId() > e2.getId())
                 return -1;

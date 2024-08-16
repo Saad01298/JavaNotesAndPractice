@@ -9,26 +9,27 @@ import java.util.concurrent.CopyOnWriteArrayList;
 public class ArrayListExamples {
     public static void main(String[] args){
 
-        List<Integer> cowal = new CopyOnWriteArrayList<>();
+        List<Integer> cowal = new ArrayList<>();
         cowal.add(3);
 
         for (Iterator<Integer> i = cowal.iterator(); i.hasNext();) {
             System.out.println(i.next());
             cowal.add(4);
+            cowal.remove(1);
         }
 
-        List<Integer> al = new ArrayList<>();
-        al.add(2);
-
-        // Without try{} catch() {} it will stop execution
-        try {
-            for (Iterator<Integer> it = al.iterator(); it.hasNext();) {
-                System.out.println(it.next());
-                al.add(9);
-            }
-        } catch(Exception e) {
-            System.out.println(e);
-        }
+//        List<Integer> al = new ArrayList<>();
+//        al.add(2);
+//
+//        // Without try{} catch() {} it will stop execution
+//        try {
+//            for (Iterator<Integer> it = al.iterator(); it.hasNext();) {
+//                System.out.println(it.next());
+//                al.add(9);
+//            }
+//        } catch(Exception e) {
+//            System.out.println(e);
+//        }
 
 
         System.out.println("");
@@ -142,11 +143,12 @@ public class ArrayListExamples {
         List<Integer> l = new ArrayList<>();
         l.add(1);
         int x = 2;
-//        This will not give ConcurrentModificationException
-//        for (int i = 0; i < l.size(); i++) {
-//            System.out.println(i);
-//            l.add(x++);
-//        }
+
+        // This will not give ConcurrentModificationException
+        for (int i = 0; i < l.size(); i++) {
+            System.out.println(i);
+            l.add(x++);
+        }
 
         // This will give ConcurrentModificationException
         for (Iterator<Integer> it = l.iterator(); it.hasNext();) {
@@ -155,16 +157,28 @@ public class ArrayListExamples {
         }
 
         // this will give ConcurrentModificationException
-//        l.stream().forEach(k->{
-//            System.out.println(k);
-//            l.add(4);
-//        });
+        l.forEach(k->{
+            System.out.println(k);
+            l.add(4);
+        });
 
         // this will give ConcurrentModificationException
-//        for (Integer i : l) {
-//            System.out.println(i);
-//            l.add(x++);
-//        }
+        l.stream().forEach(k->{
+            System.out.println(k);
+            l.add(4);
+        });
+
+        // this will give ConcurrentModificationException
+        l.parallelStream().forEach(k->{
+            System.out.println(k);
+            l.add(4);
+        });
+
+        // this will give ConcurrentModificationException
+        for (Integer i : l) {
+            System.out.println(i);
+            l.add(x++);
+        }
 
     }
 }

@@ -42,6 +42,7 @@ class forMethod {
 
 public class FunctionalProgramingExample {
     public static void main(String[] args) {
+
         /*StringToPrint stringToPrint = s -> {
             String string = s + "Hello";
             System.out.println(string);

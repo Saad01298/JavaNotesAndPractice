@@ -1,15 +1,23 @@
 package Constructor;
 
 class Sample {
-    Sample(int x) {
+    int s;
+
+    Sample() {
 
     }
 
+    void getData() {
+        System.out.println("Hello Bro");
+    }
 
 }
-//class Rich extends Sample {
-//
-//}
+class Rich extends Sample {
+    Rich() {
+        super.getData();
+        Sample.super.s;
+    }
+}
 
 class A {
     static {
@@ -59,9 +67,10 @@ class Cons{
 
 public class ConstructorExample {
     public static void main(String[] args) {
-        Cons c = new Cons();
-        // c.Cons(); // you cannot call a constructor explicitly more than once for the same object
-
-        B b = new B();
+        Rich r = new Rich();
+//        Cons c = new Cons();
+//        // c.Cons(); // you cannot call a constructor explicitly more than once for the same object
+//
+//        B b = new B();
     }
 }
